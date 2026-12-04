@@ -62,7 +62,7 @@ El agente ejecuta estas comprobaciones por su cuenta y deja registrados los resu
 ## 4. Publicar
 
 - La publicación la hace `.github/workflows/pages.yml` en cada push a `main`:
-  1. Ejecuta `node scripts/package-site.mjs`, que copia a `_site/` solo los ocho archivos de `SITE_FILES` y valida cada HTML desde su directorio: `index.html` y `en/index.html`.
+  1. Ejecuta `node scripts/package-site.mjs`, que copia a `_site/` solo los diez archivos de `SITE_FILES` y valida cada HTML desde su directorio: `index.html` y `en/index.html`.
   2. Sube `_site/` como artefacto y lo despliega en GitHub Pages.
 - En los pull requests solo se construye y valida; no se despliega. Los checks son **Armar y validar** (`pages.yml`) y **Copias sincronizadas** (`harness.yml`).
 - **Configuración única**: en GitHub, **Settings → Pages → Build and deployment → Source: GitHub Actions**.

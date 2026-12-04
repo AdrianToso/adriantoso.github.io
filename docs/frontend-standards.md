@@ -24,7 +24,9 @@ script.js                     # Mejoras progresivas (filtros y sección activa)
 favicon.svg                   # Identidad del sitio
 robots.txt                    # Rastreo y ubicación del sitemap
 sitemap.xml                   # Las dos URLs canónicas del portafolio
-downloads/Adrian-Toso-CV.pdf  # CV profesional sin datos sensibles
+downloads/Adrian-Toso-CV.pdf     # CV ampliado en español, sin datos sensibles
+downloads/Adrian-Toso-CV-ES.pdf  # CV de dos páginas en español
+downloads/Adrian-Toso-CV-EN.pdf  # CV de dos páginas en inglés
 .nojekyll                     # Solo aplica a la publicación desde rama (legado)
 scripts/package-site.mjs      # Arma _site/ con los archivos publicables
 ```
@@ -96,7 +98,7 @@ Solo se publican los archivos listados uno por uno en `SITE_FILES` (`scripts/pac
 
 - Sin recursos remotos: la página carga solo `styles.css`, `script.js` y `favicon.svg`.
 - Las ilustraciones se hacen con HTML y CSS o con SVG liviano. Evitá imágenes rasterizadas. Si hacen falta, optimizalas y declará `width`, `height` y `alt`.
-- Mantené el PDF del CV liviano (hoy pesa menos de 100 KB).
+- Mantené los PDF del CV livianos (las copias públicas actuales pesan menos de 200 KB cada una).
 
 ## 8. Privacidad y seguridad
 

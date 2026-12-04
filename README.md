@@ -8,7 +8,7 @@ Servir la carpeta con `python -m http.server 8000 --bind 127.0.0.1` y visitar `h
 
 ## Publicación en GitHub Pages
 
-El sitio se publica con GitHub Actions (`.github/workflows/pages.yml`). Cada push a `main` ejecuta `node scripts/package-site.mjs`, que copia a `_site/` los ocho archivos listados en `SITE_FILES` y valida ambos HTML. Resuelve cada referencia local (`href`, `src`, `srcset`, `poster`) desde el documento que la contiene, comprueba que apunte a un archivo publicado y exige `rel="noopener"` en enlaces que abren otra pestaña. Después despliega esa carpeta. Así no se publican el harness de IA (`docs/`, `ai-specs/`, `openspec/`, `.claude/`, `.cursor/`) ni los archivos raíz de agentes (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `codex.md`).
+El sitio se publica con GitHub Actions (`.github/workflows/pages.yml`). Cada push a `main` ejecuta `node scripts/package-site.mjs`, que copia a `_site/` los diez archivos listados en `SITE_FILES` y valida ambos HTML. Resuelve cada referencia local (`href`, `src`, `srcset`, `poster`) desde el documento que la contiene, comprueba que apunte a un archivo publicado y exige `rel="noopener"` en enlaces que abren otra pestaña. Después despliega esa carpeta. Así no se publican el harness de IA (`docs/`, `ai-specs/`, `openspec/`, `.claude/`, `.cursor/`) ni los archivos raíz de agentes (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `codex.md`).
 
 Configuración única:
 
@@ -28,7 +28,8 @@ Guía oficial: https://docs.github.com/en/pages/getting-started-with-github-page
 - `favicon.svg`: identidad del sitio.
 - `robots.txt` y `sitemap.xml`: rastreo y dos URLs canónicas para buscadores.
 - `script.js`: filtros de certificados con contador localizado e indicador de sección activa, incluido Contacto al final de la página.
-- `downloads/Adrian-Toso-CV.pdf`: CV profesional ampliado de tres páginas en español, sin datos personales sensibles; la versión inglesa indica el idioma del archivo.
+- `downloads/Adrian-Toso-CV.pdf`: CV profesional ampliado de tres páginas en español, conservado sin cambios.
+- `downloads/Adrian-Toso-CV-ES.pdf` y `downloads/Adrian-Toso-CV-EN.pdf`: CV de dos páginas en español e inglés. Cada página ofrece el archivo de su idioma en la portada y en la sección de CV, además del ampliado.
 - `scripts/package-site.mjs` y `.github/workflows/pages.yml`: armado y publicación del sitio.
 - `.nojekyll`: solo aplica a la publicación desde rama. Se conserva por si se vuelve a ese modo.
 
@@ -41,13 +42,13 @@ Los proyectos se complementaron con sus repositorios públicos consultados el 16
 
 Las ilustraciones son esquemas de las tecnologías, no capturas ni demos operativas. Los enlaces de los proyectos llevan a su código fuente.
 
-El único correo publicado es el contacto profesional del titular. El PDF original no se distribuye: contiene datos personales y contactos de referencias. Se ofrece una versión profesional regenerada, sin DNI, domicilio, fecha de nacimiento, teléfono ni datos de referencias. No sustituirla por el original sin revisar su contenido.
+El único correo publicado es el contacto profesional del titular. Los PDF originales no se distribuyen: contienen datos personales y contactos de referencias. Se ofrecen copias públicas sin DNI, domicilio, fecha de nacimiento, teléfono ni datos de referencias. Los dos CV aportados en `cv/` el 04/12/2026 se conservan localmente y esa carpeta queda excluida de Git y del paquete público. Sus copias revisadas conservan el contenido profesional y enlazan al PDF ampliado del sitio, por elección del titular. No sustituirlas por originales sin revisar su contenido.
 
 ## Accesibilidad y privacidad
 
 HTML semántico, navegación por teclado, enlace para saltar al contenido, foco visible, enlaces externos identificados y secciones enlazables. El contenido funciona sin JavaScript. No se usan cookies, analítica, formularios ni fuentes remotas. El correo abre la aplicación de email del visitante; no envía mensajes automáticamente.
 
-El selector Español/English usa enlaces nativos, funciona sin JavaScript y abre el inicio de la versión elegida. La URL determina el idioma, sin redirecciones automáticas ni preferencias guardadas. Los dos HTML comparten estilos, script, favicon y PDF; las anclas y categorías mantienen sus identificadores en español.
+El selector Español/English usa enlaces nativos, funciona sin JavaScript y abre el inicio de la versión elegida. La URL determina el idioma, sin redirecciones automáticas ni preferencias guardadas. Los dos HTML comparten estilos, script, favicon y CV ampliado; cada idioma enlaza también a su CV de dos páginas; las anclas y categorías mantienen sus identificadores en español.
 
 La traducción del 04/12/2026 parte del contenido español de `e0f982e`, con las fuentes profesionales ya registradas. No constituye una nueva verificación de los diplomas. Cada cambio de contenido debe actualizar ambos HTML y comparar hechos, fechas, destinos de enlaces, nombres accesibles y metadatos. Los nombres oficiales de títulos y certificados se conservan, con `lang="es"` y explicación inglesa cuando corresponde; el nivel declarado sigue siendo B1.
 
@@ -83,4 +84,4 @@ Detalle, diferencias con Specboot original y créditos: `ai-specs/specboot-instr
 
 ## Experiencia ampliada
 
-Las seis experiencias incluyen contexto, un aporte destacado y contribuciones concretas. El CV de tres páginas conserva su revisión anterior: la actualización de la fecha final de Concrete-Quality del 04/12/2026 se aplica a ambas páginas, no al PDF. NEORIS distingue el desarrollo de SIGMA de la aplicación de ejemplo para actualización tecnológica. Concrete-Quality incluye implementación y evolución del agente Python e integración de IA, sin afirmar su autoría original ni el despliegue productivo de todas sus capacidades. No se agregan métricas ni antigüedad Senior inferida de respuestas anteriores de IA.
+Las seis experiencias incluyen contexto, un aporte destacado y contribuciones concretas. El CV de tres páginas conserva su revisión anterior: la actualización de la fecha final de Concrete-Quality del 04/12/2026 se aplica a ambas páginas, no al PDF ampliado. Los nuevos CV de dos páginas también indican septiembre de 2026 como fecha final. NEORIS distingue el desarrollo de SIGMA de la aplicación de ejemplo para actualización tecnológica. Concrete-Quality incluye implementación y evolución del agente Python e integración de IA, sin afirmar su autoría original ni el despliegue productivo de todas sus capacidades. No se agregan métricas ni antigüedad Senior inferida de respuestas anteriores de IA.

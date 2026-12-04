@@ -23,7 +23,7 @@ Ofrecer el portafolio completo en dos idiomas, con URL compartible por idioma, e
 | Español rioplatense | `index.html` | `https://adriantoso.github.io/` | `es` |
 | Inglés | `en/index.html` | `https://adriantoso.github.io/en/` | `en` |
 
-Mantener CSS, JS, favicon y PDF únicos. Desde `/en/`, usar rutas relativas `../styles.css`, `../script.js`, `../favicon.svg` y `../downloads/Adrian-Toso-CV.pdf`; desde la raíz, mantener las existentes. No crear `<base>` ni una copia `/es/`.
+Mantener CSS, JS y favicon únicos. Conservar el PDF ampliado español y agregar un CV de dos páginas por idioma, compartidos como recursos de `downloads/`. Desde `/en/`, usar rutas relativas con `../` a los recursos y documentos; desde la raíz, mantener las existentes. No crear `<base>` ni una copia `/es/`.
 
 Se descarta traducir el DOM al cargar porque haría depender la versión inglesa de JS. Un generador de páginas evitaría repetir marcado, pero añadiría compilación; no se justifica para dos versiones de una página. La contrapartida de los HTML manuales es actualizar ambos en el mismo cambio y comparar inventarios de contenido.
 
@@ -41,7 +41,11 @@ Traducir encabezados, párrafos, contribuciones, etiquetas, diagramas, proyectos
 
 Los datos parten del HTML revisado y las fuentes de `docs/content-model.md` §8. No convertir el título académico en un grado extranjero supuesto ni aumentar nivel de inglés o responsabilidad. Los nombres oficiales de empresas, productos, proyectos, títulos académicos y certificados se conservan; cuando estén en español dentro de la página inglesa, indicar `lang="es"` y acompañar de explicación inglesa fiel cuando sea necesaria. La explicación no se presenta como nombre oficial del diploma.
 
-Conservar destinos de enlaces profesionales y comprobantes, cantidades y orden editorial: seis experiencias, dos proyectos, seis grupos tecnológicos, doce certificados (2 desarrollo, 3 arquitectura, 2 IA, 3 calidad, 2 agilidad). El CV sigue siendo el PDF español de tres páginas; todas sus acciones en inglés indican «Spanish» de forma visible, incluida la apertura del PDF. Los certificados externos conservan el idioma del documento original.
+Conservar destinos de enlaces profesionales y comprobantes, cantidades y orden editorial: seis experiencias, dos proyectos, seis grupos tecnológicos, doce certificados (2 desarrollo, 3 arquitectura, 2 IA, 3 calidad, 2 agilidad). El CV ampliado sigue siendo el PDF español de tres páginas; sus acciones inglesas indican «Spanish» y lo distinguen del CV inglés de dos páginas. Los certificados externos conservan el idioma del documento original.
+
+Las nuevas descargas por idioma se añaden en la portada y en la sección de CV, con enlaces HTML y atributo `download`: español a `downloads/Adrian-Toso-CV-ES.pdf`, inglés a `../downloads/Adrian-Toso-CV-EN.pdf`. Se conservan las tres referencias existentes al ampliado y se identifican como «CV ampliado» / «Extended CV (Spanish)». Las filas de acciones permiten reflujo; no requieren JavaScript ni nuevos estilos si las reglas existentes alcanzan. Validar a 320 px y en escritorio.
+
+Los originales aportados contienen teléfono, documento de identidad, domicilio, fecha de nacimiento y referencias personales. Se guardan sin cambios en `cv/`, excluido de Git. Las copias públicas eliminan realmente los bloques sensibles del PDF y sus metadatos no necesarios, con guardado completo y revisión de texto, enlaces y renderizado; no basta cubrirlos con rectángulos. Se conserva el contenido profesional y la foto. El enlace del sitio al ampliado no cambia; el titular confirmó que el destino interno de los nuevos PDF también debe ser el PDF ampliado existente del sitio.
 
 ### 4. Localización mínima del JavaScript
 
@@ -63,7 +67,7 @@ Referencias oficiales consultadas el 04/12/2026: [versiones localizadas](https:/
 
 ### 6. Empaquetado y validación desde cada documento
 
-Agregar únicamente `en/index.html` a `SITE_FILES`: ocho archivos públicos en esta etapa. Recorrer los HTML de esa lista; compartir extracción de atributos y validación de enlaces, sin copiar el validador para inglés.
+Agregar `en/index.html` y las dos copias públicas de CV a `SITE_FILES`: diez archivos públicos. Recorrer los HTML de esa lista; compartir extracción de atributos y validación de enlaces, sin copiar el validador para inglés. Nunca incorporar los originales de `cv/`.
 
 Resolver referencias relativas desde el directorio del HTML de origen y las que empiezan con `/` desde la raíz pública. Separar query/fragmento, decodificar y normalizar; una ruta con `/` final se resuelve a su `index.html`. Rechazar salida de la raíz, esquemas no permitidos, barras invertidas y archivos fuera de la lista; conservar comprobación de mayúsculas exactas y `noopener`. Incluir el archivo origen en los errores. Fragmentos puros se verifican en los escenarios de navegación.
 
@@ -104,4 +108,4 @@ Integrar ajustes responsive en las media queries existentes, sin añadir breakpo
 
 ## Supuestos abiertos
 
-Se propone inglés profesional general con ortografía estadounidense y CV español identificado como tal. Si el titular necesita también un CV inglés o conservar la sección al cambiar idioma, ampliar propuesta, specs y tareas antes de implementar esas funciones. Ninguna de esas ampliaciones es necesaria para entregar las dos versiones web descritas.
+Se usa inglés profesional general con ortografía estadounidense. El titular aportó CV en ambos idiomas, incorporados como copias públicas revisadas. Conservar la sección al cambiar idioma sigue fuera de alcance.

@@ -1,0 +1,2 @@
+# Los PDF se conservan byte por byte, sin normalización de finales de línea.
+*.pdf binary

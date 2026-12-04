@@ -22,7 +22,7 @@
 
 Google decide si indexa y cómo muestra los resultados. Ningún archivo o marcado garantiza posiciones ni resultados enriquecidos. Las anclas de las secciones no son URLs independientes del sitemap. El sitemap omite lastmod para no comunicar una fecha artificial; si se añade, debe reflejar un cambio real del contenido. Cada traducción debe conservar los mismos hechos profesionales y actualizar sus metadatos junto con el contenido visible.
 
-No bloquear el PDF ni agregar noindex sin un pedido del titular. El PDF público ya excluye datos personales sensibles. No agregar meta keywords ni contenido oculto para posicionar.
+No bloquear los PDF ni agregar noindex sin un pedido del titular. Las tres copias públicas ya excluyen datos personales sensibles. No agregar meta keywords ni contenido oculto para posicionar.
 
 ## Referencias oficiales consultadas el 17/09/2026
 

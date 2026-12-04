@@ -8,6 +8,9 @@ node_modules/
 # Sitio armado por scripts/package-site.mjs
 _site/
 
+# CV originales locales con datos personales; publicar solo copias revisadas.
+cv/
+
 # Harness de IA: archivos locales
 .worktrees/
 .claude/settings.local.json

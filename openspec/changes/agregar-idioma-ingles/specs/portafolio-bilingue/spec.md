@@ -13,7 +13,15 @@ El sitio SHALL ofrecer español en `/` e inglés en `/en/` como documentos está
 
 #### Scenario: Documento descargable identificado
 - **WHEN** una persona consulta las acciones del CV en `/en/`
-- **THEN** ve que el PDF está en español y tiene tres páginas; descargar y abrir resuelven al mismo `downloads/Adrian-Toso-CV.pdf` existente, sin cambiar su contenido.
+- **THEN** distingue el CV inglés de dos páginas del CV ampliado español de tres páginas; los enlaces existentes de descarga y apertura del ampliado conservan `downloads/Adrian-Toso-CV.pdf`, sin cambiar su contenido.
+
+#### Scenario: Descarga correspondiente al idioma
+- **WHEN** una persona activa la nueva descarga del CV desde la portada o la sección del CV, con JavaScript habilitado o deshabilitado
+- **THEN** obtiene `Adrian-Toso-CV-ES.pdf` desde español y `Adrian-Toso-CV-EN.pdf` desde inglés, ambos de dos páginas, con nombre accesible y atributo download; el CV ampliado continúa disponible como opción distinta.
+
+#### Scenario: Copias públicas sin datos sensibles
+- **WHEN** una persona abre, selecciona o busca texto en las nuevas descargas
+- **THEN** puede consultar el contenido profesional en el idioma elegido sin encontrar teléfono, DNI, domicilio, fecha de nacimiento ni datos de referencias; los originales de `cv/` no forman parte del paquete publicado ni del commit.
 
 #### Scenario: Concrete-Quality finalizado en septiembre de 2026
 - **WHEN** una persona consulta Concrete-Quality en la sección de experiencia de cualquiera de las dos versiones, con JavaScript habilitado o deshabilitado
@@ -77,4 +85,4 @@ El paquete SHALL contener ambos documentos y los recursos compartidos mediante l
 
 #### Scenario: Lista pública cerrada
 - **WHEN** se inspecciona el paquete generado con el contenido real
-- **THEN** contiene exactamente los ocho archivos enumerados en `SITE_FILES`, incluido `en/index.html`, y ninguna documentación, spec, configuración ni archivo de agentes.
+- **THEN** contiene exactamente los diez archivos enumerados en `SITE_FILES`, incluidos `en/index.html` y las dos copias públicas del CV, y ninguna documentación, spec, configuración, archivo de agentes ni original de `cv/`.
