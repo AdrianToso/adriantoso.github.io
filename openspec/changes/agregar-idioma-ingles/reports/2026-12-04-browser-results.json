@@ -1,0 +1,482 @@
+{
+  "layouts": [
+    {
+      "label": "source",
+      "language": "es",
+      "width": 1920,
+      "scroll": 1920,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "es",
+      "width": 1440,
+      "scroll": 1440,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "es",
+      "width": 1024,
+      "scroll": 1024,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "es",
+      "width": 768,
+      "scroll": 768,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "es",
+      "width": 390,
+      "scroll": 390,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "es",
+      "width": 360,
+      "scroll": 360,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "es",
+      "width": 320,
+      "scroll": 320,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "es",
+      "width": 720,
+      "scroll": 720,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 1920,
+      "scroll": 1920,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 1440,
+      "scroll": 1440,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 1024,
+      "scroll": 1024,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 768,
+      "scroll": 768,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 390,
+      "scroll": 390,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 360,
+      "scroll": 360,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 320,
+      "scroll": 320,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "source",
+      "language": "en",
+      "width": 720,
+      "scroll": 720,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 1920,
+      "scroll": 1920,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 1440,
+      "scroll": 1440,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 1024,
+      "scroll": 1024,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 768,
+      "scroll": 768,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 390,
+      "scroll": 390,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 360,
+      "scroll": 360,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 320,
+      "scroll": 320,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "es",
+      "width": 720,
+      "scroll": 720,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 1920,
+      "scroll": 1920,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 1440,
+      "scroll": 1440,
+      "header": 83,
+      "padding": 112,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 1024,
+      "scroll": 1024,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 768,
+      "scroll": 768,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 390,
+      "scroll": 390,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 360,
+      "scroll": 360,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 320,
+      "scroll": 320,
+      "header": 169,
+      "padding": 184,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    },
+    {
+      "label": "package",
+      "language": "en",
+      "width": 720,
+      "scroll": 720,
+      "header": 121,
+      "padding": 156,
+      "controls": [
+        44,
+        44
+      ],
+      "overflow": []
+    }
+  ],
+  "checks": [
+    "source/es: inventario y metadatos",
+    "source/es: ancho 1920",
+    "source/es: ancho 1440",
+    "source/es: ancho 1024",
+    "source/es: ancho 768",
+    "source/es: ancho 390",
+    "source/es: ancho 360",
+    "source/es: ancho 320",
+    "source/es: ancho 720",
+    "source/es: seis filtros, estados y contador",
+    "source/es: anclas y sección activa",
+    "source/es: teclado, selector, recarga e historial",
+    "source/es: impresión y movimiento reducido",
+    "source/en: inventario y metadatos",
+    "source/en: ancho 1920",
+    "source/en: ancho 1440",
+    "source/en: ancho 1024",
+    "source/en: ancho 768",
+    "source/en: ancho 390",
+    "source/en: ancho 360",
+    "source/en: ancho 320",
+    "source/en: ancho 720",
+    "source/en: seis filtros, estados y contador",
+    "source/en: anclas y sección activa",
+    "source/en: teclado, selector, recarga e historial",
+    "source/en: impresión y movimiento reducido",
+    "source: paridad estructural",
+    "source/es: sin JS, elección explícita e idioma del navegador contrario",
+    "source/en: sin JS, elección explícita e idioma del navegador contrario",
+    "package/es: inventario y metadatos",
+    "package/es: ancho 1920",
+    "package/es: ancho 1440",
+    "package/es: ancho 1024",
+    "package/es: ancho 768",
+    "package/es: ancho 390",
+    "package/es: ancho 360",
+    "package/es: ancho 320",
+    "package/es: ancho 720",
+    "package/es: seis filtros, estados y contador",
+    "package/es: anclas y sección activa",
+    "package/es: teclado, selector, recarga e historial",
+    "package/es: impresión y movimiento reducido",
+    "package/en: inventario y metadatos",
+    "package/en: ancho 1920",
+    "package/en: ancho 1440",
+    "package/en: ancho 1024",
+    "package/en: ancho 768",
+    "package/en: ancho 390",
+    "package/en: ancho 360",
+    "package/en: ancho 320",
+    "package/en: ancho 720",
+    "package/en: seis filtros, estados y contador",
+    "package/en: anclas y sección activa",
+    "package/en: teclado, selector, recarga e historial",
+    "package/en: impresión y movimiento reducido",
+    "package: paridad estructural",
+    "package/es: sin JS, elección explícita e idioma del navegador contrario",
+    "package/en: sin JS, elección explícita e idioma del navegador contrario",
+    "Singular es/en y respaldo español con idioma desconocido"
+  ],
+  "errors": []
+}

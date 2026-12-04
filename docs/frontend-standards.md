@@ -1,6 +1,6 @@
 ---
 description: Estándares de frontend del portafolio estático (HTML, CSS y JavaScript sin dependencias), con accesibilidad, rendimiento, privacidad y flujo de Git.
-globs: ["index.html", "styles.css", "script.js", "favicon.svg"]
+globs: ["index.html", "en/index.html", "styles.css", "script.js", "favicon.svg"]
 alwaysApply: true
 ---
 
@@ -8,7 +8,7 @@ alwaysApply: true
 
 ## 1. Stack
 
-- **HTML5** semántico en un solo documento: `index.html`.
+- **HTML5** semántico en dos documentos completos: `index.html` (español) y `en/index.html` (inglés), con recursos CSS y JS compartidos.
 - **CSS3** sin preprocesadores: `styles.css`, con custom properties en `:root`.
 - **JavaScript** moderno sin librerías: `script.js`, cargado con `defer`.
 - **Sin** frameworks, bundlers, gestores de paquetes, fuentes remotas, CDN ni scripts de terceros.
@@ -17,12 +17,13 @@ alwaysApply: true
 ## 2. Estructura de archivos
 
 ```
-index.html                    # Todo el contenido del sitio
+index.html                    # Contenido completo en español (/)
+en/index.html                 # Contenido completo en inglés (/en/)
 styles.css                    # Estilos, responsive, impresión y movimiento reducido
 script.js                     # Mejoras progresivas (filtros y sección activa)
 favicon.svg                   # Identidad del sitio
 robots.txt                    # Rastreo y ubicación del sitemap
-sitemap.xml                   # Única URL canónica del portafolio
+sitemap.xml                   # Las dos URLs canónicas del portafolio
 downloads/Adrian-Toso-CV.pdf  # CV profesional sin datos sensibles
 .nojekyll                     # Solo aplica a la publicación desde rama (legado)
 scripts/package-site.mjs      # Arma _site/ con los archivos publicables
@@ -32,16 +33,17 @@ Solo se publican los archivos listados uno por uno en `SITE_FILES` (`scripts/pac
 
 ## 3. HTML
 
-- `lang="es"` en `<html>`. Un solo `<h1>` y jerarquía de encabezados sin saltos (`h2` por sección, `h3` por tarjeta).
+- `lang="es"` en la portada y `lang="en"` en la versión inglesa. Un solo `<h1>` por documento y jerarquía de encabezados sin saltos (`h2` por sección, `h3` por tarjeta).
 - Usá landmarks: `header`, `nav` con `aria-label`, `main#contenido`, `section`, `article` y `footer`.
 - Cada `section` con ancla lleva `aria-labelledby` apuntando al `id` de su encabezado: el `h2` de la sección o, en `#inicio`, el `h1` `hero-title`.
-- Mantené el enlace "Saltar al contenido" como primer elemento enfocable.
-- **Enlaces externos**: `target="_blank" rel="noopener noreferrer"`, texto `sr-only` que indique el destino y "(abre otra pestaña)", y la flecha visual con `aria-hidden="true"`.
+- Mantené el enlace "Saltar al contenido" / "Skip to content" como primer elemento enfocable. El selector de idioma usa enlaces nativos, `lang`, `hreflang` y `aria-current="page"`, separado de la navegación de secciones. No requiere JavaScript ni redirige automáticamente.
+- **Enlaces externos**: `target="_blank" rel="noopener noreferrer"`, texto `sr-only` que indique el destino y "(abre otra pestaña)" / "(opens a new tab)", y la flecha visual con `aria-hidden="true"`.
 - **Elementos decorativos** (diagramas, íconos, separadores): `aria-hidden="true"`. Si un bloque visual transmite información, usá `role="img"` con un `aria-label` descriptivo.
-- **Fechas exactas** (certificados): `<time datetime="AAAA-MM-DD">` con el texto visible en español abreviado (`25 may. 2025`).
-- **Rangos de mes y año** (experiencia): `<span>` con el formato de `docs/content-model.md` §2 (`Sep. 2022 — Nov. 2023`).
+- **Fechas exactas** (certificados): `<time datetime="AAAA-MM-DD">` conservado en ambas versiones, con el texto visible localizado (`25 may. 2025` / `May 25, 2025`).
+- **Rangos de mes y año** (experiencia): `<span>` con el formato de `docs/content-model.md` §2, localizado sin cambiar las fechas.
 - **Descargas**: `href` relativo y atributo `download` con el nombre final del archivo.
-- **Metadatos**: mantené al día `description`, `og:*`, `canonical` y `theme-color` cuando cambie el perfil.
+- **Metadatos**: mantené al día `description`, `og:*`, `canonical` propio por idioma, alternativas recíprocas `hreflang` y `theme-color` cuando cambie el perfil. Conservá la identidad de Person entre ambas páginas.
+- **Rutas locales**: resolvelas desde cada documento (`../styles.css` desde inglés). Conservá anclas y categorías en español. Revisá paridad de contenido, fechas y enlaces en cada modificación.
 - No agregues formularios, iframes ni `<script>` inline.
 
 ## 4. CSS
@@ -80,7 +82,7 @@ Solo se publican los archivos listados uno por uno en `SITE_FILES` (`scripts/pac
 - **Estado accesible**: reflejá el estado con ARIA (`aria-pressed` en los filtros, `aria-current="location"` en la navegación) y anunciá los cambios en regiones `role="status"`.
 - **Rendimiento**: listeners de `scroll` y `resize` con `{passive: true}` y trabajo agrupado con `requestAnimationFrame`.
 - **Prohibido**: `fetch` a servicios externos, `localStorage`, cookies, analítica y `eval`/`innerHTML` con datos dinámicos (usá `textContent`).
-- **Identificadores en inglés** (`updateNavigation`) y textos visibles en español.
+- **Identificadores en inglés** (`updateNavigation`) y mensajes según `document.documentElement.lang`: mapa interno es/en, español como respaldo. La selección de idioma funciona con enlaces HTML; no traducir el contenido principal con JavaScript.
 
 ## 6. Accesibilidad (WCAG 2.2 AA)
 

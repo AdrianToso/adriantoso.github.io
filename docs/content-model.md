@@ -5,7 +5,7 @@ alwaysApply: false
 
 # Modelo de contenido
 
-Todo el contenido vive en `index.html`. Este documento describe su estructura para cambiarla sin romper la navegación, los filtros ni la accesibilidad.
+El contenido completo vive en `index.html` (español) y `en/index.html` (inglés). Este documento describe su estructura compartida para cambiarla sin romper la navegación, los filtros ni la accesibilidad. Las etiquetas de la tabla se refieren a la versión española; la inglesa conserva las mismas secciones y anclas.
 
 ## 1. Secciones
 
@@ -37,7 +37,7 @@ Reglas:
 ```
 
 - Orden cronológico inverso. Solo el puesto actual lleva "Actualidad" y `current-label`.
-- Meses abreviados con punto (`Ene.`, `Sep.`, `Dic.`) y rango separado por raya (`—`).
+- Meses abreviados con punto en español (`Ene.`, `Sep.`, `Dic.`), localizados en inglés (`Jan.`, `Sep.`, `Dec.`), y rango separado por raya (`—`). En inglés, `Present` identifica el puesto actual; las fechas son las mismas.
 - Fechas, empresas y puestos salen del CV del titular. No agregues métricas ni logros sin documentar.
 - Los tres bloques se ubican con `grid-column` y `grid-row` explícitos: `.experience-date` y `.experience-company` en una columna lateral de 230 px y `.experience-description` en la principal, ocupando `grid-row: 1 / 3`. En 620 px o menos se apilan en el orden del marcado. Si agregás un bloque nuevo, asignale su posición o va a caer sobre otro.
 
@@ -92,7 +92,7 @@ Para un emisor nuevo, agregá su clase `issuer-*` en `styles.css`.
 ### Invariantes
 
 - Todo `data-category` tiene su botón con el mismo `data-filter`, y todo botón (salvo `todos`) tiene al menos una tarjeta.
-- El texto inicial de `.certificate-count` ("12 certificados") coincide con la cantidad de tarjetas. Actualizalo al agregar o quitar certificados, y actualizá también el README.
+- El texto inicial de `.certificate-count` ("12 certificados" / "12 certificates") coincide con la cantidad de tarjetas. Actualizalo en ambos HTML al agregar o quitar certificados, y actualizá también el README.
 - Antes de publicar un comprobante, revisá el titular, el título y la fecha. No confundas la fecha de emisión con el año de la edición del curso (por ejemplo, OWASP Top 10 2021).
 - Priorizar el comprobante original del emisor si se verifica en navegador sin iniciar sesión; usar el PDF público de Drive cuando el original no permita verlo o no esté aportado en las fuentes. El titular pidió expresamente esta preferencia el 17/09/2026. Un 403 automático no basta para descartar el original.
 - Verificaciones del 17–18/09/2026: seis originales Udemy, cinco PDF NEORIS de Drive y un registro SCRUMstudy con acceso adicional al diploma original. La carpeta completa conserva respaldos; los nombres accesibles indican el destino real.
@@ -102,11 +102,11 @@ Para un emisor nuevo, agregá su clase `issuer-*` en `styles.css`.
 
 ## 7. CV y contacto
 
-- `downloads/Adrian-Toso-CV.pdf`: versión profesional ampliada de tres páginas, sin datos sensibles.
-  - Si cambia la cantidad de páginas, actualizá la leyenda "CV en PDF · 3 páginas" del inicio, el texto "un PDF de tres páginas" de la sección del CV (`cv-title`), este documento y `README.md`.
+- `downloads/Adrian-Toso-CV.pdf`: versión profesional ampliada de tres páginas en español, sin datos sensibles. Todas las acciones inglesas de descarga y apertura identifican el PDF como `Spanish`.
+  - Si cambia la cantidad de páginas, actualizá las leyendas del inicio y de la sección del CV (`cv-title`) en ambos idiomas, este documento y `README.md`.
   - Si cambia el nombre del archivo, actualizá también:
     - `SITE_FILES` en `scripts/package-site.mjs`.
-    - Los tres `href` y los dos atributos `download` de `index.html` (inicio y sección del CV).
+    - Los tres `href` y los dos atributos `download` de cada HTML (inicio y sección del CV); en inglés los enlaces comienzan con `../downloads/`.
     - Las menciones de la ruta en `README.md`, `docs/frontend-standards.md` §2 y `docs/base-standards.md` §0 y §8. Después ejecutá `node ai-specs/scripts/sync-agent-files.mjs`.
 - Contacto: el correo profesional publicado y el perfil de GitHub. No agregues teléfono, dirección ni formularios.
 
@@ -123,3 +123,11 @@ Cuando cambie una fuente, dejá registrada la fecha de consulta en el `README.md
 ## 9. Identidad para buscadores
 
 `body` identifica la página como `ProfilePage` y `main#contenido` contiene la persona principal (`Person`). El nombre, puesto y descripción se toman del texto visible de presentación; `sameAs` identifica el perfil de GitHub del contacto. No se añaden identificadores privados ni habilidades que no estén respaldadas. Ver [guía de posicionamiento](seo.md).
+
+## 10. Paridad entre idiomas
+
+- `/` usa `lang="es"` y `/en/` usa `lang="en"`; ambos documentos contienen seis experiencias, dos proyectos, seis grupos tecnológicos y doce certificados.
+- El selector de idioma es independiente del `nav` de secciones y usa enlaces, `lang`, `hreflang` y `aria-current="page"`. Abre el inicio de la otra versión sin guardar preferencias.
+- Traducir también fechas visibles, ayudas `sr-only`, nombres accesibles, textos de diagramas y metadatos. Conservar `datetime`, IDs y categorías; localizar el contador desde el idioma del documento.
+- Mantener los nombres oficiales de empresas, proyectos, título académico y certificados; marcar los textos españoles en la página inglesa con `lang="es"` cuando corresponde. Una explicación traducida no implica equivalencia de grado académico. Conservar inglés B1.
+- Actualizar los dos HTML en cada cambio editorial y comparar fechas, hechos, orden, categorías y enlaces. La traducción del 04/12/2026 usa el contenido de `e0f982e` y las fuentes de la sección 8; no cambia sus fechas de verificación.

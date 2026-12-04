@@ -11,7 +11,7 @@ alwaysApply: true
 
 Portafolio profesional de Adrián Toso, publicado en GitHub Pages (`https://adriantoso.github.io/`).
 
-- Sitio estático sin compilación ni dependencias: `index.html`, `styles.css`, `script.js`, `favicon.svg` y `downloads/Adrian-Toso-CV.pdf`.
+- Sitio estático bilingüe sin compilación ni dependencias: `index.html` (español), `en/index.html` (inglés), `styles.css`, `script.js`, `favicon.svg` y `downloads/Adrian-Toso-CV.pdf`.
 - No hay backend, base de datos, API, formularios, cookies, analítica ni recursos remotos.
 - Contenido, secciones y reglas editoriales: `docs/content-model.md`.
 - Previsualización, verificación y publicación: `docs/development_guide.md`.
@@ -31,7 +31,7 @@ Portafolio profesional de Adrián Toso, publicado en GitHub Pages (`https://adri
 ## 2. Idioma
 
 - **Español** en la documentación (`README.md`, `docs/`, `ai-specs/`), los artefactos de OpenSpec, los reportes, los mensajes de commit y los títulos y descripciones de PR.
-- **Contenido visible del sitio**: español rioplatense con voseo ("podés", "escribime"), igual que el texto actual.
+- **Contenido visible del sitio**: español rioplatense con voseo ("podés", "escribime") en `/` e inglés profesional en `/en/`. Mantené ambos documentos con los mismos hechos, secciones y enlaces. Traducí también nombres accesibles, mensajes dinámicos y metadatos; conservá nombres oficiales y señalá el idioma de los documentos descargables.
 - **Inglés** en los identificadores de código: clases CSS, custom properties, variables y funciones de JavaScript.
 - **Comentarios de código**: en español.
 - **Excepción establecida**: los `id` de las secciones y los valores de `data-filter` y `data-category` están en español porque forman parte de las URL y del contenido (`#experiencia`, `desarrollo`). Mantené esa convención.

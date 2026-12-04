@@ -3,10 +3,10 @@ schema: spec-driven
 # Contexto del proyecto: se muestra al agente al crear cada artefacto.
 context: |
   Proyecto: portafolio profesional de Adrián Toso (desarrollador fullstack .NET), publicado en https://adriantoso.github.io/ con GitHub Pages.
-  Stack: sitio estático con HTML5 semántico (index.html), CSS3 con custom properties (styles.css) y JavaScript sin librerías (script.js).
+  Stack: sitio estático con HTML5 semántico (index.html en español y en/index.html en inglés), CSS3 con custom properties (styles.css) y JavaScript sin librerías (script.js), compartidos entre idiomas.
   No hay compilación, dependencias, backend, base de datos, API, formularios, cookies ni analítica.
   Publicación: .github/workflows/pages.yml ejecuta scripts/package-site.mjs, que copia a _site/ solo una lista explícita de archivos.
-  Idioma: artefactos, documentación y commits en español. Contenido del sitio en español rioplatense con voseo. Identificadores de código en inglés.
+  Idioma: artefactos, documentación y commits en español. Contenido del sitio en español rioplatense con voseo en / e inglés profesional en /en/, con paridad de hechos y enlaces. Identificadores de código en inglés; anclas y categorías conservadas en español.
 
   Specs del proyecto (fuente única de verdad). Leelas y aplicalas al crear artefactos o implementar:
   - docs/base-standards.md: principios, idioma, harness, publicación y datos personales.

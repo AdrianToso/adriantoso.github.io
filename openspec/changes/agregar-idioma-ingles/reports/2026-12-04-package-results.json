@@ -1,0 +1,117 @@
+[
+  {
+    "name": "index.html: válido",
+    "result": "PASA",
+    "detail": "_site/ listo: 8 archivos, 2 HTML (12 referencias locales verificadas)."
+  },
+  {
+    "name": "index.html: ausente",
+    "result": "PASA",
+    "detail": "Error: index.html referencia 'missing.css', que no se publica ('missing.css' no está en SITE_FILES; revisá también las mayúsculas)."
+  },
+  {
+    "name": "index.html: fuera de lista",
+    "result": "PASA",
+    "detail": "Error: index.html referencia 'docs/base-standards.md', que no se publica ('docs/base-standards.md' no está en SITE_FILES; revisá también las mayúsculas)."
+  },
+  {
+    "name": "index.html: mayúsculas",
+    "result": "PASA",
+    "detail": "Error: index.html referencia 'Styles.css', que no se publica ('Styles.css' no está en SITE_FILES; revisá también las mayúsculas)."
+  },
+  {
+    "name": "index.html: escape",
+    "result": "PASA",
+    "detail": "Error: index.html referencia '../../private.txt', que queda fuera de _site/ y daría 404 al publicar."
+  },
+  {
+    "name": "index.html: escape codificado",
+    "result": "PASA",
+    "detail": "Error: index.html referencia '%2e%2e/%2e%2e/private.txt', que queda fuera de _site/ y daría 404 al publicar."
+  },
+  {
+    "name": "index.html: barra inversa",
+    "result": "PASA",
+    "detail": "Error: index.html referencia '..%5cstyles.css', que no es una ruta web válida después de decodificarla."
+  },
+  {
+    "name": "index.html: esquema",
+    "result": "PASA",
+    "detail": "Error: index.html referencia 'javascript:alert(1)', que no es una URL web válida para publicar (¿una ruta local de Windows o un esquema no permitido?)."
+  },
+  {
+    "name": "index.html: codificación inválida",
+    "result": "PASA",
+    "detail": "Error: index.html referencia '%XY', que tiene una codificación inválida."
+  },
+  {
+    "name": "index.html: noopener",
+    "result": "PASA",
+    "detail": "Error: index.html: enlace con target=\"_blank\" sin rel=\"noopener\": <a href=\"https://example.com\" target=\"_blank\">"
+  },
+  {
+    "name": "index.html: raíz y query",
+    "result": "PASA",
+    "detail": "_site/ listo: 8 archivos, 2 HTML (14 referencias locales verificadas)."
+  },
+  {
+    "name": "en/index.html: válido",
+    "result": "PASA",
+    "detail": "_site/ listo: 8 archivos, 2 HTML (12 referencias locales verificadas)."
+  },
+  {
+    "name": "en/index.html: ausente",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia 'missing.css', que no se publica ('en/missing.css' no está en SITE_FILES; revisá también las mayúsculas)."
+  },
+  {
+    "name": "en/index.html: fuera de lista",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia 'docs/base-standards.md', que no se publica ('en/docs/base-standards.md' no está en SITE_FILES; revisá también las mayúsculas)."
+  },
+  {
+    "name": "en/index.html: mayúsculas",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia '../Styles.css', que no se publica ('Styles.css' no está en SITE_FILES; revisá también las mayúsculas)."
+  },
+  {
+    "name": "en/index.html: escape",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia '../../private.txt', que queda fuera de _site/ y daría 404 al publicar."
+  },
+  {
+    "name": "en/index.html: escape codificado",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia '%2e%2e/%2e%2e/private.txt', que queda fuera de _site/ y daría 404 al publicar."
+  },
+  {
+    "name": "en/index.html: barra inversa",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia '..%5cstyles.css', que no es una ruta web válida después de decodificarla."
+  },
+  {
+    "name": "en/index.html: esquema",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia 'javascript:alert(1)', que no es una URL web válida para publicar (¿una ruta local de Windows o un esquema no permitido?)."
+  },
+  {
+    "name": "en/index.html: codificación inválida",
+    "result": "PASA",
+    "detail": "Error: en/index.html referencia '%XY', que tiene una codificación inválida."
+  },
+  {
+    "name": "en/index.html: noopener",
+    "result": "PASA",
+    "detail": "Error: en/index.html: enlace con target=\"_blank\" sin rel=\"noopener\": <a href=\"https://example.com\" target=\"_blank\">"
+  },
+  {
+    "name": "en/index.html: raíz y query",
+    "result": "PASA",
+    "detail": "_site/ listo: 8 archivos, 2 HTML (14 referencias locales verificadas)."
+  },
+  {
+    "name": "en/index.html: padres y directorios",
+    "result": "PASA",
+    "detail": "_site/ listo: 8 archivos, 2 HTML (13 referencias locales verificadas)."
+  }
+]
