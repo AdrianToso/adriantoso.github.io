@@ -102,19 +102,21 @@ Para un emisor nuevo, agregá su clase `issuer-*` en `styles.css`.
 
 ## 7. CV y contacto
 
-- `downloads/Adrian-Toso-CV.pdf`: versión profesional ampliada de tres páginas en español, sin datos sensibles. Todas las acciones inglesas de descarga y apertura identifican el PDF como `Spanish`.
+- `downloads/Adrian-Toso-CV.pdf`: versión profesional ampliada de tres páginas en español, sin datos sensibles. Las acciones inglesas de descarga y apertura del ampliado identifican el PDF como `Spanish`.
   - Si cambia la cantidad de páginas, actualizá las leyendas del inicio y de la sección del CV (`cv-title`) en ambos idiomas, este documento y `README.md`.
   - Si cambia el nombre del archivo, actualizá también:
     - `SITE_FILES` en `scripts/package-site.mjs`.
     - Los tres `href` y los dos atributos `download` de cada HTML (inicio y sección del CV); en inglés los enlaces comienzan con `../downloads/`.
     - Las menciones de la ruta en `README.md`, `docs/frontend-standards.md` §2 y `docs/base-standards.md` §0 y §8. Después ejecutá `node ai-specs/scripts/sync-agent-files.mjs`.
+- `downloads/Adrian-Toso-CV-ES.pdf` y `downloads/Adrian-Toso-CV-EN.pdf`: copias públicas de dos páginas de los archivos aportados por el titular el 04/12/2026. Cada HTML ofrece dos descargas del idioma correspondiente (portada y sección de CV), con nombre de archivo explícito y sin depender de JavaScript. Los tres enlaces existentes al ampliado se conservan.
+- Los originales de `cv/` quedan locales, ignorados por Git y fuera de SITE_FILES. Antes de publicar una actualización, eliminar realmente datos sensibles y metadatos innecesarios, revisar texto y las dos páginas renderizadas. El enlace interno al ampliado apunta a `https://adriantoso.github.io/downloads/Adrian-Toso-CV.pdf`, según la elección del titular.
 - Contacto: el correo profesional publicado y el perfil de GitHub. No agregues teléfono, dirección ni formularios.
 
 ## 8. Fuentes
 
 - Contenido profesional: ampliado el 16 de septiembre de 2026 a partir de `AdrianToso_CV_Resume.pdf` y su CV ampliado en Google Docs, contrastado con `Adrian_Toso_Cv_Detallado.pdf`. Esos archivos originales no se distribuyen.
 - Concrete-Quality: aporte declarado por el titular, conversaciones de trabajo disponibles y código de CQAgent en la rama local `feature/chat-ai`, revisados el 16 de septiembre de 2026. Se describen implementación e integración, sin afirmar autoría original ni despliegue productivo completo.
-- Concrete-Quality: fecha final actualizada a septiembre de 2026 por declaración directa del titular el 04/12/2026. Ambas páginas muestran diciembre de 2025 a septiembre de 2026 y no llevan etiqueta de puesto actual. El PDF del CV conserva la revisión anterior; esta actualización se aplica al sitio.
+- Concrete-Quality: fecha final actualizada a septiembre de 2026 por declaración directa del titular el 04/12/2026. Ambas páginas muestran diciembre de 2025 a septiembre de 2026 y no llevan etiqueta de puesto actual. El PDF ampliado conserva la revisión anterior; los nuevos CV de dos páginas aportados por el titular también indican septiembre de 2026.
 - Cada experiencia incluye contexto y contribuciones visibles sin JavaScript. La aplicación .NET 8 de NEORIS se identifica como ejemplo de actualización tecnológica.
 - Proyectos: sus repositorios públicos, consultados el 16 de septiembre de 2026.
 - Certificados: enlaces de Udemy y carpeta pública de Google Drive del CV ampliado, verificados en navegador el 17/09/2026. Para Scrum se suman el registro SCRUMstudy y el PDF original aportados y verificados el 18/09/2026. Los títulos y fechas históricos conservan los del diploma; una página de curso puede haber cambiado su nombre desde la emisión.
