@@ -1,0 +1,197 @@
+{
+  "checks": [
+    {
+      "lang": "es",
+      "js": true,
+      "width": 1920,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": true,
+      "width": 1440,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": true,
+      "width": 1024,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": true,
+      "width": 768,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": true,
+      "width": 390,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": true,
+      "width": 360,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": true,
+      "width": 320,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": true,
+      "width": 720,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 1920,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 1440,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 1024,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 768,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 390,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 360,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 320,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": true,
+      "width": 720,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 1920,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 1440,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 1024,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 768,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 390,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 360,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 320,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "es",
+      "js": false,
+      "width": 720,
+      "date": "Dic. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 1920,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 1440,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 1024,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 768,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 390,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 360,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 320,
+      "date": "Dec. 2025 — Sep. 2026"
+    },
+    {
+      "lang": "en",
+      "js": false,
+      "width": 720,
+      "date": "Dec. 2025 — Sep. 2026"
+    }
+  ],
+  "errors": []
+}

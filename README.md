@@ -32,7 +32,7 @@ Guía oficial: https://docs.github.com/en/pages/getting-started-with-github-page
 - `scripts/package-site.mjs` y `.github/workflows/pages.yml`: armado y publicación del sitio.
 - `.nojekyll`: solo aplica a la publicación desde rama. Se conserva por si se vuelve a ese modo.
 
-El contenido profesional se amplió el 16 de septiembre de 2026 a partir de `AdrianToso_CV_Resume.pdf` y del CV ampliado enlazado desde ese documento, contrastado con `Adrian_Toso_Cv_Detallado.pdf`. Se revisaron conversaciones disponibles y la implementación de CQAgent en la rama local `feature/chat-ai`, junto con la declaración del titular sobre su participación. Los documentos originales y las conversaciones no se distribuyen. Las fechas, empresas y formación se conservaron sin añadir métricas o atribuciones no documentadas. El puesto actual se muestra como figura en el CV; actualizarlo cuando cambie.
+El contenido profesional se amplió el 16 de septiembre de 2026 a partir de `AdrianToso_CV_Resume.pdf` y del CV ampliado enlazado desde ese documento, contrastado con `Adrian_Toso_Cv_Detallado.pdf`. Se revisaron conversaciones disponibles y la implementación de CQAgent en la rama local `feature/chat-ai`, junto con la declaración del titular sobre su participación. Los documentos originales y las conversaciones no se distribuyen. No se añadieron métricas o atribuciones no documentadas. El 04/12/2026 el titular actualizó la fecha final de Concrete-Quality a septiembre de 2026: ambas versiones del sitio muestran diciembre de 2025 a septiembre de 2026, sin etiqueta de puesto actual.
 
 Los proyectos se complementaron con sus repositorios públicos consultados el 16 de septiembre de 2026:
 
@@ -83,4 +83,4 @@ Detalle, diferencias con Specboot original y créditos: `ai-specs/specboot-instr
 
 ## Experiencia ampliada
 
-Las seis experiencias incluyen contexto, un aporte destacado y contribuciones concretas. El CV de tres páginas conserva los mismos aportes, fechas y puestos. NEORIS distingue el desarrollo de SIGMA de la aplicación de ejemplo para actualización tecnológica. Concrete-Quality incluye implementación y evolución del agente Python e integración de IA, sin afirmar su autoría original ni el despliegue productivo de todas sus capacidades. No se agregan métricas ni antigüedad Senior inferida de respuestas anteriores de IA.
+Las seis experiencias incluyen contexto, un aporte destacado y contribuciones concretas. El CV de tres páginas conserva su revisión anterior: la actualización de la fecha final de Concrete-Quality del 04/12/2026 se aplica a ambas páginas, no al PDF. NEORIS distingue el desarrollo de SIGMA de la aplicación de ejemplo para actualización tecnológica. Concrete-Quality incluye implementación y evolución del agente Python e integración de IA, sin afirmar su autoría original ni el despliegue productivo de todas sus capacidades. No se agregan métricas ni antigüedad Senior inferida de respuestas anteriores de IA.

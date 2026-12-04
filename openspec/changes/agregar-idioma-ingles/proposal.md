@@ -7,6 +7,7 @@ El portafolio está disponible únicamente en español. Una persona que lo visit
 - Conservar la portada española en `/` y agregar la traducción completa en `/en/` mediante `en/index.html`.
 - Incorporar enlaces visibles «Español» y «English», con idioma actual identificado, utilizables sin JavaScript y sin redirecciones automáticas.
 - Traducir contenido editorial, navegación, fechas visibles, metadatos, nombres accesibles y mensajes de filtros. Conservar hechos, enlaces, identificadores y categorías.
+- Mostrar Concrete-Quality como experiencia finalizada en septiembre de 2026 en ambos idiomas y retirar su etiqueta de puesto actual, según la actualización del titular del 04/12/2026.
 - Compartir `styles.css` y `script.js`; adaptar el encabezado a ambos idiomas y localizar el contador de certificados.
 - Definir canonical por idioma y alternativas recíprocas `hreflang`; ampliar el sitemap a las dos páginas.
 - Agregar `en/index.html` a `SITE_FILES` y validar todos los HTML publicados, resolviendo referencias desde el directorio de cada documento.
@@ -29,6 +30,8 @@ Archivos públicos: `index.html`, nuevo `en/index.html`, `styles.css`, `script.j
 ## Fuentes y alcance editorial
 
 Fuente de la traducción: contenido de `index.html` en el commit `e0f982e`, con procedencia profesional registrada en `docs/content-model.md` §8. Se conservan seis experiencias, dos proyectos, seis grupos tecnológicos y doce certificados. No se infieren equivalencias de títulos académicos, mayores responsabilidades ni un nivel de inglés distinto del declarado.
+
+Actualización aportada directamente por el titular el 04/12/2026: Concrete-Quality terminó en septiembre de 2026. El sitio mostrará `Dic. 2025 — Sep. 2026` y `Dec. 2025 — Sep. 2026`, sin `ACTUAL` ni `CURRENT`. Esta actualización de las páginas no modifica el PDF del CV, cuya revisión queda fuera del alcance actual.
 
 Supuesto para esta primera etapa: el CV y los comprobantes enlazados mantienen sus archivos originales; la página inglesa identifica expresamente el CV como documento en español. Un PDF inglés puede incorporarse en una ampliación posterior con revisión de contenido y privacidad.
 
