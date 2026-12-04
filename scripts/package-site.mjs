@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Arma _site/ con los archivos publicables y valida el index.html publicado.
+// Arma _site/ con los archivos publicables y valida cada HTML publicado.
 // Nunca se publican el harness de IA (docs/, ai-specs/, openspec/, .claude/, .cursor/) ni los archivos raíz de
 // agentes (CLAUDE.md, AGENTS.md, GEMINI.md, codex.md).
 // Uso: node scripts/package-site.mjs
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Lista explícita de archivos (no carpetas): si el sitio necesita uno nuevo, agregalo acá.
-const SITE_FILES = ['index.html', 'styles.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'downloads/Adrian-Toso-CV.pdf'];
+const SITE_FILES = ['index.html', 'en/index.html', 'styles.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'downloads/Adrian-Toso-CV.pdf'];
 const OUTPUT_DIR = '_site';
 const EXTERNAL_URL = /^(?:\/\/|(?:https?|mailto|tel|data):)/i;
 
@@ -80,7 +80,7 @@ function srcsetUrls(value) {
 }
 
 // Ruta publicada a la que apunta una referencia local, o un mensaje de error.
-function resolveReference(reference) {
+function resolveReference(reference, documentPath) {
   if (reference.includes('\\') || /^[a-z][a-z0-9+.-]*:/i.test(reference)) {
     return { error: 'no es una URL web válida para publicar (¿una ruta local de Windows o un esquema no permitido?)' };
   }
@@ -90,17 +90,27 @@ function resolveReference(reference) {
   } catch {
     return { error: 'tiene una codificación inválida' };
   }
-  const normalized = path.posix.normalize(decoded.replace(/^\/+/, '') || '.');
+  if (decoded.includes('\\') || /[\u0000-\u001f]/.test(decoded) || /^[a-z][a-z0-9+.-]*:/i.test(decoded)) {
+    return { error: 'no es una ruta web válida después de decodificarla' };
+  }
+  if (!decoded) return { file: documentPath };
+  const relativePath = decoded.startsWith('/')
+    ? decoded.replace(/^\/+/, '')
+    : path.posix.join(path.posix.dirname(documentPath), decoded);
+  const normalized = path.posix.normalize(relativePath || '.');
   if (normalized === '..' || normalized.startsWith('../')) return { error: `queda fuera de ${OUTPUT_DIR}/ y daría 404 al publicar` };
   const withoutSlash = normalized.replace(/\/+$/, '');
   if (withoutSlash === '' || withoutSlash === '.') return { file: 'index.html' };
-  return { file: normalized.endsWith('/') ? `${withoutSlash}/index.html` : withoutSlash };
+  const isDirectory = decoded.endsWith('/') || /(?:^|\/)\.{1,2}$/.test(decoded);
+  return { file: isDirectory ? `${withoutSlash}/index.html` : withoutSlash };
 }
 
-const indexPath = path.join(output, 'index.html');
 const localReferences = new Set();
-if (fs.existsSync(indexPath)) {
-  const html = fs.readFileSync(indexPath, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+const htmlFiles = SITE_FILES.filter(file => file.endsWith('.html'));
+for (const documentPath of htmlFiles) {
+  const htmlPath = path.join(output, documentPath);
+  if (!fs.existsSync(htmlPath)) continue;
+  const html = fs.readFileSync(htmlPath, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   // Las comillas solo delimitan un valor después de '=' (un apóstrofo suelto no abre un valor).
   for (const tag of html.match(/<[a-z][^\s>/]*(?:=\s*(?:"[^"]*"|'[^']*')|=(?!\s*["'])|[^>=])*>/gi) ?? []) {
     const tagName = tag.slice(1).split(/[\s>/]/)[0].toLowerCase();
@@ -111,17 +121,17 @@ if (fs.existsSync(indexPath)) {
     }
     for (const reference of references.map(value => value.trim())) {
       if (!reference || reference.startsWith('#') || EXTERNAL_URL.test(reference)) continue;
-      localReferences.add(reference);
-      const { file, error } = resolveReference(reference);
-      if (error) errors.push(`index.html referencia '${reference}', que ${error}.`);
+      localReferences.add(`${documentPath}: ${reference}`);
+      const { file, error } = resolveReference(reference, documentPath);
+      if (error) errors.push(`${documentPath} referencia '${reference}', que ${error}.`);
       else if (!published.has(file)) {
-        errors.push(`index.html referencia '${reference}', que no se publica ('${file}' no está en SITE_FILES; revisá también las mayúsculas).`);
+        errors.push(`${documentPath} referencia '${reference}', que no se publica ('${file}' no está en SITE_FILES; revisá también las mayúsculas).`);
       }
     }
     // Todo enlace que abre otra pestaña necesita rel="noopener" (docs/frontend-standards.md §3).
     if (tagName === 'a' && attributes.get('target')?.toLowerCase() === '_blank'
       && !/(?:^|\s)noopener(?:\s|$)/i.test(attributes.get('rel') ?? '')) {
-      errors.push(`Enlace con target="_blank" sin rel="noopener": ${tag.slice(0, 120)}`);
+      errors.push(`${documentPath}: enlace con target="_blank" sin rel="noopener": ${tag.slice(0, 120)}`);
     }
   }
 }
@@ -130,4 +140,4 @@ if (errors.length) {
   for (const error of errors) console.error(`Error: ${error}`);
   process.exit(1);
 }
-console.log(`${OUTPUT_DIR}/ listo: ${SITE_FILES.length} archivos (${localReferences.size} referencias locales verificadas).`);
+console.log(`${OUTPUT_DIR}/ listo: ${SITE_FILES.length} archivos, ${htmlFiles.length} HTML (${localReferences.size} referencias locales verificadas).`);

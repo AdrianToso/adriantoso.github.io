@@ -33,7 +33,7 @@ Para confirmar que está disponible, buscá herramientas `browser_*` en la sesi�
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abrí `http://127.0.0.1:8000`. También se puede abrir `index.html` directamente, aunque el servidor local se parece más a GitHub Pages.
+Abrí `http://127.0.0.1:8000/` y `http://127.0.0.1:8000/en/`. El servidor local permite comprobar los enlaces de directorio del selector como en GitHub Pages.
 
 Para ver exactamente lo que se va a publicar:
 
@@ -46,12 +46,12 @@ python -m http.server 8001 --bind 127.0.0.1 --directory _site
 
 El agente ejecuta estas comprobaciones por su cuenta y deja registrados los resultados (ver `docs/openspec-tasks-mandatory-steps.md`). Si tiene disponible automatización de navegador (sección 1), la usa. Si no, informa qué no pudo comprobar y no marca la tarea como terminada.
 
-1. **Escenarios de la spec**: cada escenario del cambio se comprueba en el navegador.
+1. **Escenarios de la spec**: cada escenario del cambio se comprueba en el navegador, en ambos idiomas. Revisar también selector, historial, recarga, paridad de contenido, metadatos y apertura del CV español desde `/en/`.
 2. **Anchos**: 1920 (breakpoint `min-width:1500px`), 1440, 1024, 768, 390, 360 y 320 px, más un zoom del 200% (o un viewport equivalente de 640 a 720 px). Sin desplazamiento horizontal ni texto cortado.
 3. **Sin JavaScript**: todo el contenido es visible, los filtros quedan ocultos y los enlaces y la descarga funcionan.
 4. **Teclado**: el enlace para saltar al contenido, el orden de tabulación, el foco visible y la activación de filtros y `details`.
 5. **Filtros de certificados**: cada filtro muestra la cantidad correcta, actualiza `aria-pressed` y el contador anuncia el cambio.
-6. **Navegación**: la sección activa se marca con `aria-current` al desplazarse.
+6. **Navegación**: la sección activa se marca con `aria-current="location"` al desplazarse, incluido Contacto al final del documento. El idioma mantiene su indicador independiente `aria-current="page"`.
 7. **Consola**: sin errores ni advertencias.
 8. **Movimiento reducido e impresión**: emulá `prefers-reduced-motion` y revisá la vista previa de impresión.
 9. **Enlaces**: los externos nuevos responden y no piden inicio de sesión; los locales existen. `node scripts/package-site.mjs` falla si falta alguno, si alguno sale de `_site/` o si un `target="_blank"` no tiene `rel="noopener"`.
@@ -62,7 +62,7 @@ El agente ejecuta estas comprobaciones por su cuenta y deja registrados los resu
 ## 4. Publicar
 
 - La publicación la hace `.github/workflows/pages.yml` en cada push a `main`:
-  1. Ejecuta `node scripts/package-site.mjs`, que copia a `_site/` solo los archivos de `SITE_FILES` y valida `index.html`.
+  1. Ejecuta `node scripts/package-site.mjs`, que copia a `_site/` solo los ocho archivos de `SITE_FILES` y valida cada HTML desde su directorio: `index.html` y `en/index.html`.
   2. Sube `_site/` como artefacto y lo despliega en GitHub Pages.
 - En los pull requests solo se construye y valida; no se despliega. Los checks son **Armar y validar** (`pages.yml`) y **Copias sincronizadas** (`harness.yml`).
 - **Configuración única**: en GitHub, **Settings → Pages → Build and deployment → Source: GitHub Actions**.
@@ -74,7 +74,7 @@ El agente ejecuta estas comprobaciones por su cuenta y deja registrados los resu
 
   Si devuelve `legacy`, GitHub publica todo el repo desde la rama, incluidos `docs/` y `ai-specs/`. Si el comando falla (error, 404, `gh` sin autenticar), no se puede confirmar. En los dos casos, no hagas push ni merge hasta resolverlo.
 - `.nojekyll` solo sirve para la publicación desde rama. Se conserva por si alguna vez se vuelve a ese modo.
-- **Después de cada push o merge a `main`**, seguí el despliegue de ese commit y revisá `https://adriantoso.github.io/`:
+- **Después de cada push o merge a `main`**, seguí el despliegue de ese commit y revisá `https://adriantoso.github.io/` y `https://adriantoso.github.io/en/`:
   1. Obtené el sha: `git rev-parse HEAD` si hiciste push directo, o `gh pr view <n> --json mergeCommit --jq .mergeCommit.oid` si fue un merge.
   2. `gh run list --workflow pages.yml --branch main --event push --commit <sha>`. La ejecución puede tardar unos segundos en aparecer.
   3. `gh run watch <id> --exit-status`.

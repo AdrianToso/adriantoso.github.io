@@ -1,21 +1,21 @@
 # Portafolio de Adrián Toso
 
-Sitio estático en español para `https://adriantoso.github.io/`, construido con HTML y CSS, y mejoras progresivas con JavaScript. No requiere instalar paquetes, compilar ni configurar un backend.
+Sitio estático bilingüe: español en `https://adriantoso.github.io/` e inglés en `https://adriantoso.github.io/en/`. Construido con HTML y CSS, y mejoras progresivas con JavaScript. No requiere instalar paquetes, compilar ni configurar un backend.
 
 ## Vista previa
 
-Abrir `index.html` en el navegador. También se puede servir la carpeta con `python -m http.server 8000 --bind 127.0.0.1` y visitar `http://127.0.0.1:8000`.
+Servir la carpeta con `python -m http.server 8000 --bind 127.0.0.1` y visitar `http://127.0.0.1:8000/` y `http://127.0.0.1:8000/en/`. Para revisar exactamente el paquete publicado, ejecutar `node scripts/package-site.mjs` y servir `_site/` con la opción `--directory _site`.
 
 ## Publicación en GitHub Pages
 
-El sitio se publica con GitHub Actions (`.github/workflows/pages.yml`). Cada push a `main` ejecuta `node scripts/package-site.mjs`, que copia a `_site/` solo los archivos listados en `SITE_FILES` y valida el `index.html` publicado. Comprueba que cada referencia local (`href`, `src`, `srcset`, `poster`) apunte a un archivo publicado y que los enlaces que abren otra pestaña tengan `rel="noopener"`. Después despliega esa carpeta. Así no se publican el harness de IA (`docs/`, `ai-specs/`, `openspec/`, `.claude/`, `.cursor/`) ni los archivos raíz de agentes (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `codex.md`).
+El sitio se publica con GitHub Actions (`.github/workflows/pages.yml`). Cada push a `main` ejecuta `node scripts/package-site.mjs`, que copia a `_site/` los ocho archivos listados en `SITE_FILES` y valida ambos HTML. Resuelve cada referencia local (`href`, `src`, `srcset`, `poster`) desde el documento que la contiene, comprueba que apunte a un archivo publicado y exige `rel="noopener"` en enlaces que abren otra pestaña. Después despliega esa carpeta. Así no se publican el harness de IA (`docs/`, `ai-specs/`, `openspec/`, `.claude/`, `.cursor/`) ni los archivos raíz de agentes (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `codex.md`).
 
 Configuración única:
 
 1. En GitHub, abrir **Settings → Pages**.
 2. En **Build and deployment → Source**, elegir **GitHub Actions**.
 3. Hacer push a `main` (o ejecutar el workflow **Publicar sitio** a mano) y comprobar que termine bien.
-4. Abrir `https://adriantoso.github.io/`.
+4. Abrir `https://adriantoso.github.io/` y `https://adriantoso.github.io/en/`.
 
 En los pull requests, el workflow solo arma y valida el sitio, sin publicarlo. Si el sitio necesita un archivo nuevo, agregarlo a `SITE_FILES` en `scripts/package-site.mjs`.
 
@@ -23,12 +23,12 @@ Guía oficial: https://docs.github.com/en/pages/getting-started-with-github-page
 
 ## Contenido y mantenimiento
 
-- `index.html`: presentación, experiencia, proyectos, tecnologías, formación y contacto.
+- `index.html` y `en/index.html`: presentación, experiencia, proyectos, tecnologías, formación, certificados, CV y contacto en español e inglés.
 - `styles.css`: diseño adaptable, estilos de impresión y preferencia de movimiento reducido.
 - `favicon.svg`: identidad del sitio.
-- `robots.txt` y `sitemap.xml`: rastreo y URL canónica para buscadores.
-- `script.js`: filtros de certificados e indicador de sección activa.
-- `downloads/Adrian-Toso-CV.pdf`: CV profesional ampliado de tres páginas, sin datos personales sensibles.
+- `robots.txt` y `sitemap.xml`: rastreo y dos URLs canónicas para buscadores.
+- `script.js`: filtros de certificados con contador localizado e indicador de sección activa, incluido Contacto al final de la página.
+- `downloads/Adrian-Toso-CV.pdf`: CV profesional ampliado de tres páginas en español, sin datos personales sensibles; la versión inglesa indica el idioma del archivo.
 - `scripts/package-site.mjs` y `.github/workflows/pages.yml`: armado y publicación del sitio.
 - `.nojekyll`: solo aplica a la publicación desde rama. Se conserva por si se vuelve a ese modo.
 
@@ -47,6 +47,10 @@ El único correo publicado es el contacto profesional del titular. El PDF origin
 
 HTML semántico, navegación por teclado, enlace para saltar al contenido, foco visible, enlaces externos identificados y secciones enlazables. El contenido funciona sin JavaScript. No se usan cookies, analítica, formularios ni fuentes remotas. El correo abre la aplicación de email del visitante; no envía mensajes automáticamente.
 
+El selector Español/English usa enlaces nativos, funciona sin JavaScript y abre el inicio de la versión elegida. La URL determina el idioma, sin redirecciones automáticas ni preferencias guardadas. Los dos HTML comparten estilos, script, favicon y PDF; las anclas y categorías mantienen sus identificadores en español.
+
+La traducción del 04/12/2026 parte del contenido español de `e0f982e`, con las fuentes profesionales ya registradas. No constituye una nueva verificación de los diplomas. Cada cambio de contenido debe actualizar ambos HTML y comparar hechos, fechas, destinos de enlaces, nombres accesibles y metadatos. Los nombres oficiales de títulos y certificados se conservan, con `lang="es"` y explicación inglesa cuando corresponde; el nivel declarado sigue siendo B1.
+
 
 ## Certificados y enlaces
 
@@ -60,9 +64,9 @@ Los filtros solo se muestran cuando JavaScript se inicializa. Sin JavaScript se 
 
 ## Posicionamiento en buscadores
 
-Título y descripción describen el perfil .NET, Angular y la integración de IA ya visible en el sitio. La identidad está marcada con microdatos `ProfilePage` y `Person`, disponibles sin JavaScript. `canonical`, `og:url` y el sitemap apuntan a `https://adriantoso.github.io/`.
+Título y descripción describen en cada idioma el perfil .NET, Angular y la integración de IA ya visible en el sitio. La identidad está marcada con microdatos `ProfilePage` y `Person`, disponibles sin JavaScript y con el mismo identificador de persona. Cada página tiene `canonical` y `og:url` propios; ambas declaran alternativas recíprocas `hreflang` para español, inglés y `x-default` (portada española).
 
-El sitemap contiene una sola página: las anclas de las secciones no son páginas independientes. No se usan palabras clave ocultas, métricas inventadas, analítica ni scripts externos. Para los pasos posteriores a la publicación, ver [guía de posicionamiento](docs/seo.md). Estas mejoras ayudan al rastreo y la comprensión del contenido; no garantizan indexación ni una posición determinada.
+El sitemap contiene las dos versiones, `/` y `/en/`: las anclas de las secciones no son páginas independientes. No se usan palabras clave ocultas, métricas inventadas, analítica ni scripts externos. Para los pasos posteriores a la publicación, ver [guía de posicionamiento](docs/seo.md). Estas mejoras ayudan al rastreo y la comprensión del contenido; no garantizan indexación ni una posición determinada.
 
 ## Desarrollo con IA (Specboot + OpenSpec)
 

@@ -4,6 +4,12 @@
   const buttons = [...document.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('.certificate-card')];
   const count = document.querySelector('.certificate-count');
+  const messages = {
+    es: {singular: 'certificado', plural: 'certificados'},
+    en: {singular: 'certificate', plural: 'certificates'}
+  };
+  const language = document.documentElement.lang.toLowerCase().split('-')[0];
+  const labels = Object.hasOwn(messages, language) ? messages[language] : messages.es;
 
   if (controls && count && buttons.length && cards.length) {
     for (const button of buttons) {
@@ -17,7 +23,7 @@
         for (const option of buttons) {
           option.setAttribute('aria-pressed', String(option === button));
         }
-        count.textContent = `${visible} ${visible === 1 ? 'certificado' : 'certificados'}${selected === 'todos' ? '' : ` · ${button.textContent}`}`;
+        count.textContent = `${visible} ${visible === 1 ? labels.singular : labels.plural}${selected === 'todos' ? '' : ` · ${button.textContent.trim()}`}`;
       });
     }
     controls.hidden = false;
@@ -33,6 +39,10 @@
     for (const item of sections) {
       if (item.section.getBoundingClientRect().top <= offset) active = item;
     }
+    // La última sección puede ser demasiado corta para llegar al umbral superior.
+    const last = sections[sections.length - 1];
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atBottom && last && last.section.getBoundingClientRect().top < window.innerHeight) active = last;
     for (const item of sections) {
       if (item === active) item.link.setAttribute('aria-current', 'location');
       else item.link.removeAttribute('aria-current');
