@@ -15,6 +15,10 @@ El sitio SHALL ofrecer español en `/` e inglés en `/en/` como documentos está
 - **WHEN** una persona consulta las acciones del CV en `/en/`
 - **THEN** ve que el PDF está en español y tiene tres páginas; descargar y abrir resuelven al mismo `downloads/Adrian-Toso-CV.pdf` existente, sin cambiar su contenido.
 
+#### Scenario: Concrete-Quality finalizado en septiembre de 2026
+- **WHEN** una persona consulta Concrete-Quality en la sección de experiencia de cualquiera de las dos versiones, con JavaScript habilitado o deshabilitado
+- **THEN** ve `Dic. 2025 — Sep. 2026` en español y `Dec. 2025 — Sep. 2026` en inglés, sin etiqueta de puesto actual y con los mismos aportes y tecnologías ya documentados.
+
 ### Requirement: Elección explícita de idioma
 El sitio SHALL ofrecer enlaces «Español» y «English» visibles y accesibles en ambas páginas, identificar el idioma actual y permitir cambiarlo sin scripts, almacenamiento ni redirección automática.
 

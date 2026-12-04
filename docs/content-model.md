@@ -114,6 +114,7 @@ Para un emisor nuevo, agregá su clase `issuer-*` en `styles.css`.
 
 - Contenido profesional: ampliado el 16 de septiembre de 2026 a partir de `AdrianToso_CV_Resume.pdf` y su CV ampliado en Google Docs, contrastado con `Adrian_Toso_Cv_Detallado.pdf`. Esos archivos originales no se distribuyen.
 - Concrete-Quality: aporte declarado por el titular, conversaciones de trabajo disponibles y código de CQAgent en la rama local `feature/chat-ai`, revisados el 16 de septiembre de 2026. Se describen implementación e integración, sin afirmar autoría original ni despliegue productivo completo.
+- Concrete-Quality: fecha final actualizada a septiembre de 2026 por declaración directa del titular el 04/12/2026. Ambas páginas muestran diciembre de 2025 a septiembre de 2026 y no llevan etiqueta de puesto actual. El PDF del CV conserva la revisión anterior; esta actualización se aplica al sitio.
 - Cada experiencia incluye contexto y contribuciones visibles sin JavaScript. La aplicación .NET 8 de NEORIS se identifica como ejemplo de actualización tecnológica.
 - Proyectos: sus repositorios públicos, consultados el 16 de septiembre de 2026.
 - Certificados: enlaces de Udemy y carpeta pública de Google Drive del CV ampliado, verificados en navegador el 17/09/2026. Para Scrum se suman el registro SCRUMstudy y el PDF original aportados y verificados el 18/09/2026. Los títulos y fechas históricos conservan los del diploma; una página de curso puede haber cambiado su nombre desde la emisión.
